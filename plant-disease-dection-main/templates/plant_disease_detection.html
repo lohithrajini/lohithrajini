@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Plant Disease Detection</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="home-page">
+    <div class="container">
+        <header class="navbar">
+            <div class="nav-brand">
+                <div class="brand-mark">
+                    <img src="{{ url_for('static', filename='logo.svg') }}" alt="Plant Disease Detector logo" class="brand-logo">
+                </div>
+                <div class="brand-copy">
+                    <h2>Plant Disease Detector</h2>
+                    <p>AI-powered leaf health insights for farmers and gardeners.</p>
+                </div>
+            </div>
+
+            <div class="nav-links">
+                <nav class="site-nav">
+                    <a href="#home">Home</a>
+                    <a href="#about">About</a>
+                    <a href="#contact">Contact</a>
+                </nav>
+                <div class="nav-actions">
+                    {% if loggedin %}
+                        <span class="nav-user">Hi, {{ name }}</span>
+                        <a class="nav-button secondary" href="/logout">Logout</a>
+                    {% else %}
+                        <a class="nav-button secondary" href="{{ url_for('login_page') }}">Login</a>
+                        <a class="nav-button" href="{{ url_for('register') }}">Register</a>
+                    {% endif %}
+                </div>
+            </div>
+        </header>
+
+        <section class="hero-section" id="home">
+            <div class="hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Smart Agriculture</p>
+                    <h1>Detect plant diseases quickly with one photo</h1>
+                    <p>Upload a leaf image and our trained CNN model will identify the plant type, disease, and confidence score instantly.</p>
+                </div>
+                <div class="hero-card">
+                    <h1>Upload Leaf Image</h1>
+                    <p>Supported file types: JPG, PNG, JPEG</p>
+                    <form action="/predict" method="post" enctype="multipart/form-data">
+                        <div class="form-field">
+                            <input type="file" name="file" accept="image/*" required onchange="previewImage(this)">
+                        </div>
+                        <div class="form-field">
+                            <img id="imagePreview" class="preview-image" style="display:none;" alt="Image preview">
+                        </div>
+                        <button class="primary" type="submit">🔍 Predict Disease</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        {% if plant %}
+        <section class="section-card result-card">
+            <div class="result-details">
+                <h2>Prediction Result</h2>
+                <p><span>Plant:</span> {{ plant }}</p>
+                <p><span>Disease:</span> {{ disease }}</p>
+                <p><span>Confidence:</span> {{ confidence }}%</p>
+            </div>
+            {% if img_path %}
+            <img src="{{ img_path }}" alt="Uploaded Leaf">
+            {% endif %}
+        </section>
+        {% endif %}
+
+        <section class="section-card about" id="about">
+            <h2>About This Project</h2>
+            <div class="about-cards">
+                <div class="about-card">
+                    <h3>Project Overview</h3>
+                    <p>This web application provides an intelligent solution for detecting plant leaf diseases using advanced <strong>Deep Learning</strong> techniques.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Technology Used</h3>
+                    <p>The system is built with a Convolutional Neural Network for image classification, Flask for backend logic, and responsive UI styling for a polished experience.</p>
+                </div>
+                <div class="about-card">
+                    <h3>Project Objective</h3>
+                    <p>The goal is to help farmers and gardeners spot disease early, reduce crop loss, and showcase AI in agriculture.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="section-card contact" id="contact">
+            <div class="section-header">
+                <p class="eyebrow">Project Team</p>
+                <h2>Meet the Team</h2>
+                <p class="section-copy">Our team combined deep learning, web development, and UI design skills to build an intuitive plant disease detection system.</p>
+            </div>
+            <div class="team team-grid">
+                <article class="member">
+                    <div class="member-head">
+                        <span class="member-avatar">L</span>
+                        <div>
+                            <p class="eyebrow">Team Lead</p>
+                            <h3>Lohith</h3>
+                        </div>
+                    </div>
+                    <p>Led dataset preparation, model training, and performance optimization.</p>
+                    <p class="member-contact">📧 vh13077_it23@velhightech.com</p>
+                </article>
+                <article class="member">
+                    <div class="member-head">
+                        <span class="member-avatar">M</span>
+                        <div>
+                            <p class="eyebrow">Frontend Lead</p>
+                            <h3>Maharajan</h3>
+                        </div>
+                    </div>
+                    <p>Designed the user interface, improved usability, and polished the web experience.</p>
+                    <p class="member-contact">📧 vh13080_it23@velhightech.com</p>
+                </article>
+                <article class="member">
+                    <div class="member-head">
+                        <span class="member-avatar">M</span>
+                        <div>
+                            <p class="eyebrow">Backend Lead</p>
+                            <h3>Mariappan</h3>
+                        </div>
+                    </div>
+                    <p>Built the Flask backend, handled predictions, and integrated database login flow.</p>
+                    <p class="member-contact">📧 vh13081_it23@velhightech.com</p>
+                </article>
+            </div>
+            <p class="project-footnote">🏫 Mini Project – Plant Disease Detection using CNN</p>
+        </section>
+
+        <footer>
+            © 2025 Plant Disease Detection Project | Powered by Flask & TensorFlow
+        </footer>
+    </div>
+
+    <script>
+        function toggleProfile() {
+            const dropdown = document.getElementById('profileDropdown');
+            const button = document.getElementById('profileBtn');
+            dropdown.classList.toggle('show');
+            button.textContent = dropdown.classList.contains('show') ? 'Profile ▲' : 'Profile ▼';
+        }
+
+        window.onclick = function(event) {
+            const dropdown = document.getElementById('profileDropdown');
+            const button = document.getElementById('profileBtn');
+            if (!event.target.closest('.nav-links')) {
+                dropdown.classList.remove('show');
+                button.textContent = 'Profile ▼';
+            }
+        };
+
+        function previewImage(input) {
+            const preview = document.getElementById('imagePreview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    preview.src = e.target.result;
+                    preview.style.display = 'block';
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>

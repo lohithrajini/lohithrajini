@@ -1,0 +1,18 @@
+<svg width="120" height="120" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3E8A4C" />
+      <stop offset="100%" stop-color="#A6D48A" />
+    </linearGradient>
+    <linearGradient id="dropGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#58B368" />
+      <stop offset="100%" stop-color="#CBE9BC" />
+    </linearGradient>
+  </defs>
+  <rect width="120" height="120" rx="30" fill="#F6FBF5" />
+  <path d="M60 22C60 22 45 34 42 50C39 66 50 82 60 86C70 90 84 88 90 78C96 68 94 50 76 44C58 38 60 22 60 22Z" fill="url(#leafGrad)" />
+  <path d="M60 22C60 22 75 34 78 50C81 66 70 82 60 86C50 90 36 88 30 78C24 68 26 50 44 44C62 38 60 22 60 22Z" fill="url(#dropGrad)" opacity="0.95" />
+  <path d="M60 59C64.4183 59 68 55.4183 68 51C68 46.5817 64.4183 43 60 43C55.5817 43 52 46.5817 52 51C52 55.4183 55.5817 59 60 59Z" fill="#FFFFFF" opacity="0.9" />
+  <path d="M62 49C62 49 67 54 63 60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+  <path d="M58 49C58 49 53 54 57 60" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" />
+</svg>
